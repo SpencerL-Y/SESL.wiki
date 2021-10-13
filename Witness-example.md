@@ -1470,3 +1470,148 @@ int main() {
     </graph>
 </graphml>
 ```
+
+# Example 2
+file: bubblesort_unsafe.c
+```c
+extern int __VERIFIER_nondet_int(void);
+
+void bubbleSort(int numbers[], int array_size)
+{
+    int i, j, temp;
+     
+    for (i = (array_size - 1); i >= 0; i--) {
+        for (j = 1; j <= i; j++) {
+            if (numbers[j-1] > numbers[j]) {
+                temp = numbers[j-1];
+                numbers[j-1] = numbers[j];
+                numbers[j] = temp;
+            }
+        }
+    }
+}
+
+int main() {
+  int* numbers;
+  int array_size = __VERIFIER_nondet_int();
+  bubbleSort(numbers, array_size);
+  return 0;
+}
+
+```
+## UAutomizer
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+<key id="programfile" attr.name="programfile" for="graph"/>
+<key id="programhash" attr.name="programhash" for="graph"/>
+<key id="sourcecodelang" attr.name="sourcecodelang" for="graph"/>
+<key id="producer" attr.name="producer" for="graph"/>
+<key id="specification" attr.name="specification" for="graph"/>
+<key id="creationtime" attr.name="creationtime" for="graph"/>
+<key id="witness-type" attr.name="witness-type" for="graph"/>
+<key id="architecture" attr.name="architecture" for="graph"/>
+<key id="entry" attr.name="entry" for="node">
+<default>false</default>
+</key>
+<key id="nodetype" attr.name="nodetype" for="node">
+<default>path</default>
+</key>
+<key id="violation" attr.name="violation" for="node">
+<default>false</default>
+</key>
+<key id="cyclehead" attr.name="cyclehead" for="node">
+<default>false</default>
+</key>
+<key id="invariant" attr.name="invariant" for="node">
+<default>true</default>
+</key>
+<key id="threadId" attr.name="threadId" for="edge"/>
+<key id="endline" attr.name="endline" for="edge"/>
+<key id="enterLoopHead" attr.name="enterLoopHead" for="edge">
+<default>false</default>
+</key>
+<key id="createThread" attr.name="createThread" for="edge"/>
+<key id="enterFunction" attr.name="enterFunction" for="edge"/>
+<key id="startline" attr.name="startline" for="edge"/>
+<key id="returnFrom" attr.name="returnFrom" for="edge"/>
+<key id="assumption" attr.name="assumption" for="edge"/>
+<key id="tokens" attr.name="tokens" for="edge"/>
+<key id="control" attr.name="control" for="edge"/>
+<key id="originfile" attr.name="originfile" for="edge">
+<default>/home/center/Project/uautomizer/UAutomizer-linux/bubblesort_unsafe.c</default>
+</key>
+<key id="sourcecode" attr.name="sourcecode" for="edge"/>
+<graph edgedefault="directed">
+<data key="programfile">/home/center/Project/uautomizer/UAutomizer-linux/bubblesort_unsafe.c</data>
+<data key="programhash">e06dd3d11d320ef89a2d2c8c527408fda05cf2ff</data>
+<data key="sourcecodelang">C</data>
+<data key="producer">Automizer</data>
+<data key="specification">CHECK( init(main()), LTL(G valid-free) )
+CHECK( init(main()), LTL(G valid-deref) )
+CHECK( init(main()), LTL(G valid-memtrack) )
+
+</data>
+<data key="creationtime">2021-10-13T09:27:14</data>
+<data key="witness-type">violation_witness</data>
+<data key="architecture">64bit</data>
+<node id="N0">
+<data key="entry">true</data>
+</node>
+<node id="N1"/>
+<node id="N2"/>
+<node id="N3"/>
+<node id="N4"/>
+<node id="N5"/>
+<node id="N6"/>
+<node id="N7">
+<data key="violation">true</data>
+</node>
+<edge id="E0" source="N0" target="N1">
+<data key="endline">19</data>
+<data key="startline">19</data>
+<data key="originfile">/home/center/Project/uautomizer/UAutomizer-linux/bubblesort_unsafe.c</data>
+<data key="sourcecode">int* numbers;</data>
+</edge>
+<edge id="E1" source="N1" target="N2">
+<data key="endline">20</data>
+<data key="startline">20</data>
+<data key="originfile">/home/center/Project/uautomizer/UAutomizer-linux/bubblesort_unsafe.c</data>
+<data key="sourcecode">int array_size = __VERIFIER_nondet_int();</data>
+</edge>
+<edge id="E2" source="N2" target="N3">
+<data key="endline">21</data>
+<data key="enterFunction">bubbleSort</data>
+<data key="startline">21</data>
+<data key="originfile">/home/center/Project/uautomizer/UAutomizer-linux/bubblesort_unsafe.c</data>
+<data key="sourcecode">bubbleSort(numbers, array_size)</data>
+</edge>
+<edge id="E3" source="N3" target="N4">
+<data key="endline">5</data>
+<data key="startline">5</data>
+<data key="originfile">/home/center/Project/uautomizer/UAutomizer-linux/bubblesort_unsafe.c</data>
+<data key="sourcecode">int i, j, temp;</data>
+</edge>
+<edge id="E4" source="N4" target="N5">
+<data key="endline">7</data>
+<data key="startline">7</data>
+<data key="assumption">array_size==2;i==1;</data>
+<data key="originfile">/home/center/Project/uautomizer/UAutomizer-linux/bubblesort_unsafe.c</data>
+<data key="sourcecode">i = (array_size - 1)</data>
+</edge>
+<edge id="E5" source="N5" target="N6">
+<data key="endline">8</data>
+<data key="startline">8</data>
+<data key="assumption">j==1;i==1;array_size==2;</data>
+<data key="originfile">/home/center/Project/uautomizer/UAutomizer-linux/bubblesort_unsafe.c</data>
+<data key="sourcecode">j = 1</data>
+</edge>
+<edge id="E6" source="N6" target="N7">
+<data key="endline">9</data>
+<data key="startline">9</data>
+<data key="originfile">/home/center/Project/uautomizer/UAutomizer-linux/bubblesort_unsafe.c</data>
+<data key="sourcecode">numbers[j-1]</data>
+</edge>
+</graph>
+</graphml>
+```
