@@ -2844,6 +2844,24 @@ CHECK( init(main()), LTL(G valid-memtrack) )
 </graphml>
 ```
 ## Symbotic
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+<graphml>
+    <graph edgedefault="directed">
+        <data key="witness-type">violation_witness</data>
+        <data key="sourcecodelang">C</data>
+        <data key="producer">Symbiotic</data>
+        <data key="specification">memsafety</data>
+        <data key="programfile">/opt/symbiotic/install/bin/test.c</data>
+        <data key="programhash">95d48fd5665754763184cccfa13eeb702dd15d78</data>
+        <data key="architecture">64bit</data>
+        <node id="0">
+            <data key="entry">true</data>
+            <data key="violation">true</data>
+        </node>
+    </graph>
+</graphml>
+```
 # Example 2
 ```c
 int main() {
@@ -3147,6 +3165,34 @@ CHECK( init(main()), LTL(G valid-memtrack) )
 </graphml>
 ```
 ## Symbotic
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+<graphml>
+    <graph edgedefault="directed">
+        <data key="witness-type">violation_witness</data>
+        <data key="sourcecodelang">C</data>
+        <data key="producer">Symbiotic</data>
+        <data key="specification">memsafety</data>
+        <data key="programfile">/opt/symbiotic/install/bin/test.c</data>
+        <data key="programhash">adebf6880a1f65004fc57f38ee54d547b6ed814d</data>
+        <data key="architecture">64bit</data>
+        <node id="0">
+            <data key="entry">true</data>
+        </node>
+        <node id="1" />
+        <edge source="0" target="1">
+            <data key="startline">514</data>
+            <data key="originfile">/opt/symbiotic/install/bin/test.c</data>
+            <data key="assumption">length == 0</data>
+            <data key="assumption.scope">main</data>
+        </edge>
+        <node id="2">
+            <data key="violation">true</data>
+        </node>
+        <edge source="1" target="2" />
+    </graph>
+</graphml>
+```
 # Example 3
 ```cpp
 extern int __VERIFIER_nondet_int(void);
@@ -3292,3 +3338,31 @@ CHECK( init(main()), LTL(G valid-memtrack) )
 ## CPAChecker
 跑不出来
 ## Symbotic
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+<graphml>
+    <graph edgedefault="directed">
+        <data key="witness-type">violation_witness</data>
+        <data key="sourcecodelang">C</data>
+        <data key="producer">Symbiotic</data>
+        <data key="specification">memsafety</data>
+        <data key="programfile">/opt/symbiotic/install/bin/test.c</data>
+        <data key="programhash">f81a40769334d079fb40923ba8ed0d6ffd917b44</data>
+        <data key="architecture">64bit</data>
+        <node id="0">
+            <data key="entry">true</data>
+        </node>
+        <node id="1" />
+        <edge source="0" target="1">
+            <data key="startline">20</data>
+            <data key="originfile">/opt/symbiotic/install/bin/test.c</data>
+            <data key="assumption">array_size == 2147483647</data>
+            <data key="assumption.scope">main</data>
+        </edge>
+        <node id="2">
+            <data key="violation">true</data>
+        </node>
+        <edge source="1" target="2" />
+    </graph>
+</graphml>
+```
