@@ -1615,3 +1615,101 @@ CHECK( init(main()), LTL(G valid-memtrack) )
 </graph>
 </graphml>
 ```
+
+# Example 3
+file: memsafety-ext3/freeAlloca.c
+```c
+typedef unsigned int size_t;
+extern void *alloca(size_t size);
+extern void free(void*);
+extern char __VERIFIER_nondet_char(void);
+
+int main(void){
+    char *p = alloca(10 * sizeof(char));
+
+    for (int i = 0; i < 10; i++) {
+        p[i] = __VERIFIER_nondet_char();
+    }
+
+    if (p[2] == 'a')
+        free(p);
+
+    return 0;
+}
+```
+
+## Symbiotic
+```
+<?xml version='1.0' encoding='UTF-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<graph edgedefault="directed">
+<node id="0">
+  <data key="entry">true</data>
+</node>
+<node id="1"/>
+<edge source="0" target="1">
+  <data key="assumption">\result==0</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_char</data>
+  <data key="startline">10</data>
+</edge>
+<node id="2"/>
+<edge source="1" target="2">
+  <data key="assumption">\result==0</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_char</data>
+  <data key="startline">10</data>
+</edge>
+<node id="3"/>
+<edge source="2" target="3">
+  <data key="assumption">\result==97</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_char</data>
+  <data key="startline">10</data>
+</edge>
+<node id="4"/>
+<edge source="3" target="4">
+  <data key="assumption">\result==0</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_char</data>
+  <data key="startline">10</data>
+</edge>
+<node id="5"/>
+<edge source="4" target="5">
+  <data key="assumption">\result==0</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_char</data>
+  <data key="startline">10</data>
+</edge>
+<node id="6"/>
+<edge source="5" target="6">
+  <data key="assumption">\result==0</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_char</data>
+  <data key="startline">10</data>
+</edge>
+<node id="7"/>
+<edge source="6" target="7">
+  <data key="assumption">\result==0</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_char</data>
+  <data key="startline">10</data>
+</edge>
+<node id="8"/>
+<edge source="7" target="8">
+  <data key="assumption">\result==0</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_char</data>
+  <data key="startline">10</data>
+</edge>
+<node id="9"/>
+<edge source="8" target="9">
+  <data key="assumption">\result==0</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_char</data>
+  <data key="startline">10</data>
+</edge>
+<node id="10"/>
+<edge source="9" target="10">
+  <data key="assumption">\result==0</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_char</data>
+  <data key="startline">10</data>
+</edge>
+<node id="11">
+  <data key="violation">true</data>
+</node>
+<edge source="10" target="11"/>
+<data key="witness-type">violation_witness</data><data key="sourcecodelang">C</data><data key="producer">Symbiotic</data><data key="specification">CHECK( init(main()), LTL(G valid-free) )</data><data key="specification">CHECK( init(main()), LTL(G valid-deref) )</data><data key="specification">CHECK( init(main()), LTL(G valid-memtrack) )</data><data key="programfile">/tmp/vcloud_worker_vcloud-master_on_vcloud-master/run_dir_7c39dd4b-a77a-494f-936e-598b823b6765/tmp/cvtremote_vn9vq3jm/sv-benchmarks/c/memsafety-ext3/freeAlloca.c</data><data key="programhash">cb3174b12ccafcfa2421015218ce7e009c2319e912e783d4246aed1266b2586b</data><data key="architecture">32bit</data><data key="creationtime">2021-10-14T04:55:54</data></graph>
+<key id="witness-type" for="graph" attr.type="string" attr.name="witness-type"/><key id="specification" for="graph" attr.type="string" attr.name="specification"/><key id="programfile" for="graph" attr.type="string" attr.name="programfile"/><key id="sourcecodelang" for="graph" attr.type="string" attr.name="sourcecodelang"/><key id="producer" for="graph" attr.type="string" attr.name="producer"/><key id="creationtime" for="graph" attr.type="string" attr.name="creationtime"/><key id="architecture" for="graph" attr.type="string" attr.name="architecture"/><key id="programhash" for="graph" attr.type="string" attr.name="programhash"/><key id="entry" for="node" attr.type="string" attr.name="entry"/><key id="violation" for="node" attr.type="string" attr.name="violation"/><key id="assumption" for="edge" attr.type="string" attr.name="assumption"/><key id="assumption.resultfunction" for="edge" attr.type="string" attr.name="assumption.resultfunction"/><key id="startline" for="edge" attr.type="string" attr.name="startline"/><key id="cyclehead" for="node" attr.type="boolean" attr.name="cyclehead"><default>false</default></key><key id="enterLoopHead" for="edge" attr.type="boolean" attr.name="enterLoopHead"><default>false</default></key></graphml>
+```
