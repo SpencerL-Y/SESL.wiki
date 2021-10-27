@@ -37,7 +37,7 @@ void SmackInstGenerator::visitDbgValueInst(llvm::DbgValueInst &dvi) {
     const llvm::DILocalVariable *var = dvi.getVariable();
     // 新添加的部分
     errs() << "Var name： " << var->getName()  << "\n";  //获取预案变量名
-    if (naming->hasName(*V)) {
+    if (naming->hasName(*V)) { //hasName()函数需要自己添加，判断一下boogie有没有对当前的Value新建一个名字
         //如果naming中已经处理过对应的Value，那么可以找到对应的boogie变量名
         errs() << "Has Name!" << naming->get(*V) << "\n";
     }
