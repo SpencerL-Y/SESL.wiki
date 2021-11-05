@@ -19,3 +19,7 @@ related rename function:
         return indexedName(Naming::MEMORY, {idx});
     }
 ```
+get Region index via function 
+```cpp
+rep->memPath(P)
+```
