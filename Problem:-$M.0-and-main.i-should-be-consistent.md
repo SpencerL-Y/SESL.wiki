@@ -13,3 +13,9 @@ SmackInstGenerator.cpp
     for (auto m : rep->memoryMaps())
       args.push_back(Expr::id(m.first));
 ```
+related rename function:
+```cpp
+    std::string SmackRep::memReg(unsigned idx) {
+        return indexedName(Naming::MEMORY, {idx});
+    }
+```
